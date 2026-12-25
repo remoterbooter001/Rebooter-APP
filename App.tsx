@@ -9,12 +9,12 @@ import AddDeviceModal from './components/AddDeviceModal';
 import SideMenu from './components/SideMenu';
 import InstallPrompt from './components/InstallPrompt';
 import SplashScreen from './components/SplashScreen';
-import MovedBanner from './components/MovedBanner';
+import MovedBanner, { OpenNewApp, hasMigrated } from './components/MovedBanner';
 import { PlusIcon } from './components/icons';
 import { useMqttManager, type DeviceMqttState } from './hooks/useMqttManager';
 import MqttContext from './contexts/MqttContext';
 
-const App: React.FC = () => {
+const OldApp: React.FC = () => {
   const [devices, setDevices] = useLocalStorage<Device[]>('devices', []);
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
   const [isAddModalOpen, setAddModalOpen] = useState(false);
@@ -241,6 +241,13 @@ const App: React.FC = () => {
       </div>
     </MqttContext.Provider>
   );
+};
+
+// Migrated: no connection to the devices from here any more, only the way to the new app
+const App: React.FC = () => {
+  const [devices] = useLocalStorage<Device[]>('devices', []);
+  const [migrated] = useState(hasMigrated);
+  return migrated ? <OpenNewApp devices={devices} /> : <OldApp />;
 };
 
 export default App;
