@@ -9,6 +9,7 @@ import AddDeviceModal from './components/AddDeviceModal';
 import SideMenu from './components/SideMenu';
 import InstallPrompt from './components/InstallPrompt';
 import SplashScreen from './components/SplashScreen';
+import MovedBanner from './components/MovedBanner';
 import { PlusIcon } from './components/icons';
 import { useMqttManager, type DeviceMqttState } from './hooks/useMqttManager';
 import MqttContext from './contexts/MqttContext';
@@ -194,6 +195,7 @@ const App: React.FC = () => {
           onMenuClick={!selectedDevice ? () => setMenuOpen(true) : undefined}
         />
         <main className="flex-grow">
+          {!selectedDevice && <MovedBanner devices={devices} />}
           {selectedDevice ? (
             <DevicePanel 
               device={selectedDevice} 
